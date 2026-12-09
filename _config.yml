@@ -25,8 +25,8 @@ image: /projekty/rozpocet/rozpocet-1-prehled.png
 goatcounter: adamchuchel
 
 # Ověření v Google Search Console: sem patří kód z meta značky google-site-verification
-# webmaster_verifications:
-#   google: XXXXXXXX
+webmaster_verifications:
+  google: yA8SZITsBEzDSsgJXdaKYsgTm8c79dc71GjS2w912OA
 
 plugins:
   - jekyll-seo-tag
