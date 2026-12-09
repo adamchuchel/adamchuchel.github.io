@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/logo.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {%- if site.goatcounter and jekyll.environment == "production" %}
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="me" href="{{ '/' | relative_url }}"><span class="me-ic">AC</span>Adam Chuchel</a>
+      <nav aria-label="Hlavní menu">
+        <details class="menu">
+          <summary>Projekty</summary>
+          <ul>
+            {%- for p in site.data.projekty %}
+            <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}><span class="ic sm" style="background:{{ p.barva }}">{% include ikona.html id=p.ikona %}</span><span><b>{{ p.nazev }}</b><small>{{ p.kratce }}</small></span></a></li>
+            {%- endfor %}
+          </ul>
+        </details>
+        <a href="{{ '/#jak-pracuji' | relative_url }}" class="hide-s">Jak pracuji</a>
+        <a href="{{ '/#kontakt' | relative_url }}" class="pill">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+{{ content }}
+  </main>
+
+  <footer class="foot" id="kontakt">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Kontakt a spolupráce</h2>
+          <p>Chcete některou z aplikací používat? Napište mi a rád vám nasdílím repozitář. Ozvěte se klidně i se spoluprací: produkt, Shopify, automatizace nebo aplikace na míru.</p>
+        </div>
+        <div class="contact-btns">
+          <a class="btn big" href="mailto:{{ site.email }}">✉️ {{ site.email }}</a>
+          <a class="btn big ghost-w" href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-links">
+        <span>© {{ site.time | date: '%Y' }} Adam Chuchel</span>
+        {%- for p in site.data.projekty %}<a href="{{ p.url | relative_url }}">{{ p.nazev }}</a>{% endfor %}
+        <a href="{{ site.linkedin }}" rel="me">LinkedIn</a>
+        <a href="https://github.com/{{ site.github_user }}" rel="me">GitHub</a>
+      </div>
+      <p class="fine">Návštěvnost měřím anonymně přes GoatCounter, bez cookies a bez sledování napříč weby.</p>
+    </div>
+  </footer>
+  <script>
+    const m = document.querySelector('.menu')
+    document.addEventListener('click', (e) => { if (m.open && !m.contains(e.target)) m.open = false })
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.open = false })
+  </script>
+</body>
+</html>

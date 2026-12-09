@@ -1,0 +1,49 @@
+# Osobní stránka Adama Chuchela – GitHub Pages (Jekyll)
+title: Adam Chuchel
+tagline: aplikace a projekty
+description: >-
+  Adam Chuchel, Head of Product v Driveto.cz. Aplikace, které si stavím s Claude Code:
+  rodinný rozpočet, Kick na Android TV s chatem a web pro meteostanice s API pro widgety.
+url: https://adamchuchel.github.io
+baseurl: ""
+lang: cs_CZ
+locale: cs_CZ
+email: adam.chuchel@gmail.com
+github_user: adamchuchel
+linkedin: https://www.linkedin.com/in/adamchuchel
+author:
+  name: Adam Chuchel
+  url: https://adamchuchel.github.io
+social:
+  name: Adam Chuchel
+  links:
+    - https://github.com/adamchuchel
+    - https://www.linkedin.com/in/adamchuchel
+logo: /assets/logo.png
+image: /projekty/rozpocet/rozpocet-1-prehled.png
+# Měření návštěvnosti bez cookies: https://adamchuchel.goatcounter.com (účet s tímto kódem)
+goatcounter: adamchuchel
+
+# Ověření v Google Search Console: sem patří kód z meta značky google-site-verification
+# webmaster_verifications:
+#   google: XXXXXXXX
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+# README soubory jsou pro GitHub, web z nich bere jen obsah (rozpocet) – samostatně se nepublikují
+exclude:
+  - README.md
+  - projekty/rozpocet/README.md
+  - projekty/kyckstream-tv/README.md
+  - projekty/kyckstream-tv/showcase.json
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }

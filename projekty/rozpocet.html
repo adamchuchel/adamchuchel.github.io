@@ -1,0 +1,27 @@
+---
+layout: projekt
+projekt: rozpocet
+permalink: /projekty/rozpocet/
+title: Rozpočet – aplikace na rodinný rozpočet a sdílené výdaje
+description: >-
+  Aplikace pro rodinný rozpočet a sdílené výdaje: vyrovnání dluhů, akce s přáteli, cizí měny
+  a automatický zápis plateb z Apple Pay přes iOS Zkratky. Inspirováno Settle Up a Spendee.
+image: /projekty/rozpocet/rozpocet-1-prehled.png
+kicker: Aplikace pro domácnost · PWA
+h1: "Rozpočet: rodinný rozpočet a sdílené výdaje v jedné aplikaci"
+lead: >-
+  Výdaje a příjmy domácnosti na jednom místě. Kdo kolik zaplatil, kdo komu dluží, plán po kategoriích
+  a akce, do kterých jde pozvat i přátele mimo domácnost. Platby z Apple Pay se zapisují samy.
+stitky: [PWA pro iPhone i desktop, Rozdělení výdajů a vyrovnání, Sdílené akce s hosty, Apple Pay → iOS Zkratky, Push notifikace, Kurzy ČNB]
+kategorie: FinanceApplication
+os: Web, iOS (PWA), Android (PWA)
+chces: Rozpočet
+klicova_slova: [rodinný rozpočet, aplikace na rozpočet, sdílení výdajů, rozdělení účtů, vyrovnání dluhů, alternativa Settle Up, Spendee, výdaje domácnosti, Apple Pay Zkratky, PWA]
+en: >-
+  Rozpočet ("budget" in Czech) is a family budget and shared expenses web app (PWA) inspired by Settle Up and Spendee:
+  household spending by month and category, splitting bills, settling debts, shared trips with friends outside the household,
+  foreign currencies and automatic expense logging from Apple Pay via iOS Shortcuts. Built on Cloudflare Workers, D1 and React.
+---
+{%- capture readme %}{% include_relative rozpocet/README.md %}{% endcapture -%}
+{%- assign obrazovky = " Jednotlivé obrazovky z desktopu a iPhonu, ve světlém i tmavém režimu, jsou ve složce [`obrazovky/`](obrazovky/)." -%}
+{{ readme | remove_first: "# Rozpočet" | remove: obrazovky | markdownify }}

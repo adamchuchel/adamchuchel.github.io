@@ -1,0 +1,121 @@
+---
+layout: default
+---
+{%- assign p = site.data.projekty | where: "id", page.projekt | first -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {%- if p.typ == "prace" %}
+    {
+      "@type": "ProfilePage",
+      "name": {{ page.title | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Adam Chuchel",
+        "url": {{ '/' | absolute_url | jsonify }},
+        "email": "mailto:{{ site.email }}",
+        "jobTitle": "Head of Product",
+        "worksFor": { "@type": "Organization", "name": "Driveto", "url": "https://www.driveto.cz/" },
+        "sameAs": [{{ site.linkedin | jsonify }}, "https://github.com/{{ site.github_user }}"],
+        "knowsAbout": {{ page.klicova_slova | jsonify }}
+      }
+    },
+    {%- else %}
+    {
+      "@type": "SoftwareApplication",
+      "name": {{ p.nazev | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "image": {{ page.image | absolute_url | jsonify }},
+      "applicationCategory": {{ page.kategorie | jsonify }},
+      "operatingSystem": {{ page.os | jsonify }},
+      "inLanguage": "cs",
+      "keywords": {{ page.klicova_slova | join: ", " | jsonify }},
+      "author": { "@type": "Person", "name": "Adam Chuchel", "url": {{ '/' | absolute_url | jsonify }} }
+    },
+    {%- endif %}
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Adam Chuchel", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": {{ p.nazev | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+      ]
+    }
+  ]
+}
+</script>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Drobečková navigace"><a href="{{ '/' | relative_url }}">Adam Chuchel</a> › <a href="{{ '/#projekty' | relative_url }}">{% if p.typ == "prace" %}Práce{% else %}Projekty{% endif %}</a> › <span>{{ p.nazev }}</span></nav>
+
+  <section class="hero proj">
+    <div class="head">
+      <span class="ic lg" style="background:{{ p.barva }}">{% include ikona.html id=p.ikona %}</span>
+      <p class="kicker">{{ page.kicker }}</p>
+    </div>
+    <h1>{{ page.h1 }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+    <ul class="chips">{% for s in page.stitky %}<li>{{ s }}</li>{% endfor %}</ul>
+    <div class="actions">
+      {%- if p.typ == "prace" %}
+      <a class="btn" href="mailto:{{ site.email }}?subject={{ 'Spolupráce' | uri_escape }}">Domluvit spolupráci</a>
+      <a class="btn ghost" href="{{ site.linkedin }}" rel="me noopener">LinkedIn ↗</a>
+      {%- else %}
+      <a class="btn" href="mailto:{{ site.email }}?subject={{ p.nazev | append: ' – zájem o aplikaci' | uri_escape }}">Chci aplikaci – napsat e-mail</a>
+      {%- endif %}
+      {%- if page.ukazka %}<a class="btn ghost" href="{{ page.ukazka }}" rel="noopener">{{ page.ukazka_text | default: 'Živá ukázka' }} ↗</a>{% endif %}
+    </div>
+  </section>
+
+  {%- if page.galerie %}
+  <section class="gallery" aria-label="Snímky">
+    {%- for g in page.galerie %}
+    <figure>
+      <a href="{{ g.plna | default: g.src | relative_url }}"><img src="{{ g.src | relative_url }}" alt="{{ g.alt }}" width="{{ g.w | default: 1920 }}" height="{{ g.h | default: 1080 }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>
+      {%- if g.popisek %}<figcaption><b>{{ g.titulek }}</b> {{ g.popisek }}</figcaption>{% endif %}
+    </figure>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  <article class="prose">
+{{ content | replace: '<img src', '<img loading="lazy" decoding="async" src' }}
+  </article>
+
+  {%- if page.en %}
+  <section class="en" lang="en">
+    <h2>In English</h2>
+    <p>{{ page.en }}</p>
+  </section>
+  {%- endif %}
+
+  <section class="ask">
+    {%- if p.typ == "prace" %}
+    <div>
+      <h2>Řešíte e-shop na Shopify nebo propojení systémů?</h2>
+      <p>Migrace, custom aplikace, napojení CRM přes Make nebo vedení produktu. Napište mi, rád se ozvu.</p>
+    </div>
+    <a class="btn big" href="mailto:{{ site.email }}?subject={{ 'Spolupráce' | uri_escape }}">✉️ {{ site.email }}</a>
+    {%- else %}
+    <div>
+      <h2>Chcete {{ page.chces | default: 'aplikaci' }} taky?</h2>
+      <p>Aplikace není v obchodě s aplikacemi, ale rád vám nasdílím repozitář na GitHubu. Stačí napsat pár slov o tom, k čemu ji chcete.</p>
+    </div>
+    <a class="btn big" href="mailto:{{ site.email }}?subject={{ p.nazev | append: ' – zájem o aplikaci' | uri_escape }}">✉️ {{ site.email }}</a>
+    {%- endif %}
+  </section>
+
+  <section class="more">
+    <h2>Další projekty</h2>
+    <div class="cards small">
+      {%- for o in site.data.projekty %}{% unless o.id == p.id %}
+      <a class="card" href="{{ o.url | relative_url }}">
+        <img src="{{ o.obrazek | relative_url }}" alt="{{ o.alt }}" width="1920" height="1080" loading="lazy" decoding="async">
+        <div class="card-b"><h3>{{ o.nazev }}</h3><p>{{ o.kratce }}</p></div>
+      </a>
+      {%- endunless %}{% endfor %}
+    </div>
+  </section>
+</div>

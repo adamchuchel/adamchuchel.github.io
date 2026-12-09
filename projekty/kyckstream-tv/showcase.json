@@ -1,0 +1,63 @@
+{
+  "name": "KyckStream TV",
+  "slug": "kyckstream-tv",
+  "tagline": "Kick klient pro Android TV, inspirovaný aplikací S0undTV",
+  "description": "Neoficiální aplikace pro sledování streamů z platformy Kick na Android TV. Overlay chat přes video ve stylu S0undTV s plným nastavením (styl, průhlednost, velikost, pozice), sub odznaky a animované emotikony, sledované kanály z Kick účtu (přihlášení QR kódem), oblíbené, upozornění na živé streamy a záznamy se zpětným chatem.",
+  "platform": "Android TV",
+  "tags": [
+    "Android TV",
+    "Kotlin",
+    "ExoPlayer",
+    "OkHttp",
+    "WebSocket",
+    "Glide",
+    "Kick"
+  ],
+  "features": [
+    "Domovská obrazovka: sledované z Kick účtu, oblíbené, top čeští streameři, živě v CZ/SK",
+    "Overlay chat ve stylu S0undTV se sub odznaky a animovanými emotikony",
+    "Plně konfigurovatelný chat: 5 stylů, průhlednost, velikost, pozice, písmo, zpoždění",
+    "Boční panel s živými statistikami streamu (diváci, doba vysílání, kategorie)",
+    "Detail kanálu se sociálními sítěmi a offline bannerem",
+    "Záznamy za 30 dní se zpětným chatem synchronizovaným s videem",
+    "Přihlášení Kick účtem přes QR kód",
+    "Upozornění, když oblíbený streamer začne vysílat"
+  ],
+  "cover": "images/cover.png",
+  "images": [
+    {
+      "src": "images/01-home.png",
+      "title": "Domovská obrazovka",
+      "caption": "Sledované z Kick účtu, oblíbené a top čeští streameři"
+    },
+    {
+      "src": "images/02-live-stream.png",
+      "title": "Živý stream s overlay chatem",
+      "caption": "Chat přes video jako v S0undTV – sub odznaky, animované emotikony"
+    },
+    {
+      "src": "images/03-chat-settings.png",
+      "title": "Plně konfigurovatelný chat",
+      "caption": "Styl, průhlednost, velikost a pozice chatu + živé statistiky streamu"
+    },
+    {
+      "src": "images/04-channel.png",
+      "title": "Detail kanálu",
+      "caption": "Banner, sociální sítě, živé vysílání a oblíbené"
+    },
+    {
+      "src": "images/05-vods.png",
+      "title": "Záznamy se zpětným chatem",
+      "caption": "Záznamy za 30 dní, chat synchronizovaný s videem"
+    }
+  ],
+  "screenshots": [
+    "screenshots/home.png",
+    "screenshots/player.png",
+    "screenshots/panel.png",
+    "screenshots/channel.png",
+    "screenshots/vods.png"
+  ],
+  "inspiration": "S0undTV",
+  "disclaimer": "Osobní, neoficiální projekt bez vazby na společnost Kick."
+}
