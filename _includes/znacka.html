@@ -1,0 +1,6 @@
+{%- comment -%} Ikona aplikace nebo logo firmy. Parametry: p (položka z _data/projekty.yml), size (sm | lg) {%- endcomment -%}
+{%- if include.p.logo_siroke -%}
+<img class="brand-wide {{ include.size }}" src="{{ include.p.logo | relative_url }}" alt="{{ include.p.nazev }}" width="587" height="120">
+{%- else -%}
+<span class="ic {{ include.size }}"{% if include.p.logo_pozadi %} style="background:{{ include.p.logo_pozadi }}"{% endif %}><img src="{{ include.p.logo | relative_url }}" alt="" width="64" height="64"{% if include.p.logo_pozadi %} class="pad"{% endif %}></span>
+{%- endif -%}

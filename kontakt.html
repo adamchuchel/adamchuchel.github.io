@@ -1,0 +1,78 @@
+---
+title: Kontakt – Adam Chuchel
+description: Napište mi kvůli spolupráci na Shopify e-shopu, propojení systémů nebo kvůli některé z mých aplikací. Adam Chuchel, Head of Product v Driveto.cz.
+permalink: /kontakt/
+body_class: kontakt
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Kontakt – Adam Chuchel",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Adam Chuchel",
+    "jobTitle": "Head of Product",
+    "worksFor": { "@type": "Organization", "name": "Driveto", "url": "https://www.driveto.cz/" },
+    "email": "mailto:{{ site.email }}",
+    "url": {{ '/' | absolute_url | jsonify }},
+    "sameAs": [{{ site.linkedin | jsonify }}, "https://github.com/{{ site.github_user }}"]
+  }
+}
+</script>
+{%- capture vcard -%}BEGIN:VCARD&#10;VERSION:3.0&#10;N:Chuchel;Adam&#10;FN:Adam Chuchel&#10;TITLE:Head of Product&#10;ORG:Driveto&#10;EMAIL:{{ site.email }}&#10;URL:{{ '/' | absolute_url }}&#10;END:VCARD{%- endcapture -%}
+
+<section class="k-hero">
+  <div class="wrap">
+    <h1>Napište mi.<br><span>Odpovídám rád.</span></h1>
+    <p class="lead">Spolupráce na e-shopu, propojení systémů, nebo chcete některou z mých aplikací. Stačí pár vět a ozvu se vám.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="k-grid">
+    <div class="k-tile k-mail" data-reveal style="--i: 0">
+      <h2>E-mail</h2>
+      <a class="addr" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <div class="row">
+        <wa-button class="sun-btn" size="l" pill href="mailto:{{ site.email }}">Napsat e-mail</wa-button>
+        <wa-copy-button value="{{ site.email }}" copy-label="Zkopírovat e-mail" success-label="Zkopírováno"></wa-copy-button>
+        <span class="copy-note">nebo si adresu zkopírujte</span>
+      </div>
+    </div>
+
+    <div class="k-tile k-qr" data-reveal style="--i: 1">
+      <h2>Do telefonu</h2>
+      <wa-qr-code value="{{ vcard }}" size="150" radius=".5" error-correction="M" label="QR kód s vizitkou Adama Chuchela"></wa-qr-code>
+      <p>Naskenujte foťákem a uložte si kontakt.</p>
+    </div>
+
+    <a class="k-tile k-link" href="{{ site.linkedin }}" rel="me noopener" target="_blank" data-reveal style="--i: 2">
+      <wa-icon family="brands" name="linkedin" label="LinkedIn"></wa-icon>
+      <span class="big">LinkedIn</span>
+      <p>Pracovní profil a zkušenosti z Driveto.</p>
+    </a>
+    <a class="k-tile k-link" href="https://github.com/{{ site.github_user }}" rel="me noopener" target="_blank" data-reveal style="--i: 3">
+      <wa-icon family="brands" name="github" label="GitHub"></wa-icon>
+      <span class="big">GitHub</span>
+      <p>Repozitáře aplikací nasdílím na požádání.</p>
+    </a>
+    <a class="k-tile k-link" href="{{ '/#projekty' | relative_url }}" data-reveal style="--i: 4">
+      <wa-icon name="grip" label="Projekty"></wa-icon>
+      <span class="big">Projekty</span>
+      <p>Rozpočet, KyckStream TV, meteostanice a Driveto.</p>
+    </a>
+
+    <div class="k-tile k-topics" data-reveal style="--i: 5">
+      <h2>S čím vám můžu pomoct</h2>
+      <p>Klikněte na téma a otevře se e-mail s vyplněným předmětem.</p>
+      <div class="chips">
+        {%- assign temata = "Migrace e-shopu na Shopify|Custom Shopify aplikace|Propojení Pipedrive a Shopify přes Make|Vedení produktu|Repozitář aplikace Rozpočet|Repozitář KyckStream TV|Repozitář meteostanice|Něco jiného" | split: "|" %}
+        {%- for t in temata %}
+        <a class="chip" href="mailto:{{ site.email }}?subject={{ t | uri_escape }}">{{ t }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</div>

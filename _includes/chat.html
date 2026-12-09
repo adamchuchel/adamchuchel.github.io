@@ -1,0 +1,29 @@
+{%- comment -%} Přehrávaný chat s Claude Code. Parametry: id (klíč v _data/vznik.yml) {%- endcomment -%}
+{%- assign v = site.data.vznik[include.id] -%}
+{%- if v -%}
+<section class="build" aria-labelledby="vznik-{{ include.id }}">
+  <div class="build-head" data-reveal>
+    <h2 id="vznik-{{ include.id }}">Jak vznikal</h2>
+    <p>Zadání jsem psal já, kód Claude Code. Tady je ten rozhovor zkrácený na to podstatné.</p>
+  </div>
+  <div class="cc" data-chat data-reveal>
+    <div class="cc-bar">
+      <i></i><i></i><i></i>
+      <span>claude · {{ v.slozka }}</span>
+      <button class="cc-replay" type="button" hidden>Přehrát znovu</button>
+    </div>
+    <ol class="cc-log">
+      {%- for z in v.zpravy %}
+      {%- case z.t %}
+      {%- when "ja" %}<li class="m-ja"><span class="pr" aria-hidden="true">&gt;</span> <span class="tx">{{ z.text }}</span></li>
+      {%- when "ai" %}<li class="m-ai"><span class="dot" aria-hidden="true">⏺</span> <span class="tx">{{ z.text }}</span></li>
+      {%- when "tool" %}<li class="m-tool"><span class="dot" aria-hidden="true">⏺</span> <span class="tx"><b>{{ z.text | split: "(" | first }}</b>({{ z.text | split: "(" | slice: 1, 9 | join: "(" }}</span>{% if z.d %}<span class="res"><span aria-hidden="true">⎿</span> {{ z.d }}</span>{% endif %}</li>
+      {%- when "cas" %}<li class="m-cas"><span>{{ z.text }}</span></li>
+      {%- when "ok" %}<li class="m-ok"><span class="dot" aria-hidden="true">✓</span> <span class="tx">{{ z.text }}</span></li>
+      {%- endcase %}
+      {%- endfor %}
+    </ol>
+  </div>
+  <p class="cc-note">Rekonstrukce: skutečné konverzace byly delší a měly i pár slepých uliček.</p>
+</section>
+{%- endif -%}

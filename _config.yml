@@ -24,6 +24,9 @@ image: /projekty/rozpocet/rozpocet-1-prehled.png
 # Měření návštěvnosti bez cookies: https://adamchuchel.goatcounter.com (účet s tímto kódem)
 goatcounter: adamchuchel
 
+# Web Awesome (komponenty z CDN ka-f.webawesome.com)
+webawesome: 3.16.0
+
 # Ověření v Google Search Console: sem patří kód z meta značky google-site-verification
 webmaster_verifications:
   google: yA8SZITsBEzDSsgJXdaKYsgTm8c79dc71GjS2w912OA

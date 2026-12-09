@@ -1,0 +1,3 @@
+# Domácí meteostanice (ID z Weather Underground, slug widgetu MojeMeteo.cz)
+- { id: IMNEKP1, nazev: Mníšek pod Brdy, slug: mnisek-pod-brdy }
+- { id: ISTBRN29, nazev: Stříbrná Skalice, slug: stribrna-skalice }

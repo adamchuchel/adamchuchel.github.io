@@ -1,34 +1,43 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" class="wa-dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
-  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#150a26">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/assets/logo.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/martian-mono-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/onest-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://ka-f.webawesome.com" crossorigin>
+  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@{{ site.webawesome }}/styles/themes/default.css">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script type="module" src="https://ka-f.webawesome.com/webawesome@{{ site.webawesome }}/webawesome.loader.js"></script>
+  <script type="module" src="https://ka-f.webawesome.com/webawesome@{{ site.webawesome }}/translations/cs.js"></script>
+  <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
   {%- if site.goatcounter and jekyll.environment == "production" %}
   <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   {%- endif %}
 </head>
-<body>
+<body class="{{ page.body_class }}">
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
-  <header class="top">
+  <header class="top" data-top>
     <div class="wrap top-in">
-      <a class="me" href="{{ '/' | relative_url }}"><span class="me-ic">AC</span>Adam Chuchel</a>
+      <a class="me" href="{{ '/' | relative_url }}" aria-label="Adam Chuchel, úvodní stránka">
+        <span class="me-ic" aria-hidden="true">AC</span><span class="me-name">Adam Chuchel</span>
+      </a>
       <nav aria-label="Hlavní menu">
         <details class="menu">
           <summary>Projekty</summary>
           <ul>
             {%- for p in site.data.projekty %}
-            <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}><span class="ic sm" style="background:{{ p.barva }}">{% include ikona.html id=p.ikona %}</span><span><b>{{ p.nazev }}</b><small>{{ p.kratce }}</small></span></a></li>
+            <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}><span><b>{{ p.nazev }}</b><small>{{ p.kratce }}</small></span></a></li>
             {%- endfor %}
           </ul>
         </details>
         <a href="{{ '/#jak-pracuji' | relative_url }}" class="hide-s">Jak pracuji</a>
-        <a href="{{ '/#kontakt' | relative_url }}" class="pill">Kontakt</a>
+        <a href="{{ '/kontakt/' | relative_url }}" class="nav-cta"{% if page.url == '/kontakt/' %} aria-current="page"{% endif %}>Kontakt</a>
       </nav>
     </div>
   </header>
@@ -37,31 +46,26 @@
 {{ content }}
   </main>
 
-  <footer class="foot" id="kontakt">
+  <footer class="foot">
     <div class="wrap">
-      <div class="contact">
-        <div>
-          <h2>Kontakt a spolupráce</h2>
-          <p>Chcete některou z aplikací používat? Napište mi a rád vám nasdílím repozitář. Ozvěte se klidně i se spoluprací: produkt, Shopify, automatizace nebo aplikace na míru.</p>
+      {%- unless page.url == '/kontakt/' %}
+      <section class="foot-call" data-reveal>
+        <p class="foot-big">Máte nápad, e-shop nebo chcete některou z aplikací?</p>
+        <div class="foot-actions">
+          <wa-button variant="brand" size="l" href="{{ '/kontakt/' | relative_url }}">Napsat mi</wa-button>
+          <span class="mail-line"><a href="mailto:{{ site.email }}">{{ site.email }}</a><wa-copy-button value="{{ site.email }}" copy-label="Zkopírovat e-mail" success-label="Zkopírováno"></wa-copy-button></span>
         </div>
-        <div class="contact-btns">
-          <a class="btn big" href="mailto:{{ site.email }}">✉️ {{ site.email }}</a>
-          <a class="btn big ghost-w" href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a>
-        </div>
-      </div>
+      </section>
+      {%- endunless %}
       <div class="foot-links">
         <span>© {{ site.time | date: '%Y' }} Adam Chuchel</span>
         {%- for p in site.data.projekty %}<a href="{{ p.url | relative_url }}">{{ p.nazev }}</a>{% endfor %}
+        <a href="{{ '/kontakt/' | relative_url }}">Kontakt</a>
         <a href="{{ site.linkedin }}" rel="me">LinkedIn</a>
         <a href="https://github.com/{{ site.github_user }}" rel="me">GitHub</a>
       </div>
-      <p class="fine">Návštěvnost měřím anonymně přes GoatCounter, bez cookies a bez sledování napříč weby.</p>
+      <p class="fine">Postaveno s Claude Code a Web Awesome. Návštěvnost měřím anonymně přes GoatCounter, bez cookies.</p>
     </div>
   </footer>
-  <script>
-    const m = document.querySelector('.menu')
-    document.addEventListener('click', (e) => { if (m.open && !m.contains(e.target)) m.open = false })
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.open = false })
-  </script>
 </body>
 </html>

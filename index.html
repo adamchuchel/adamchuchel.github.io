@@ -4,6 +4,7 @@ description: >-
   Adam Chuchel – Head of Product v Driveto.cz (migrace na Shopify, custom Shopify aplikace, Make a Pipedrive).
   S Claude Code navrhuji a stavím vlastní aplikace: rodinný rozpočet, Kick na Android TV a domácí meteostanici.
 image: /projekty/rozpocet/rozpocet-1-prehled.png
+body_class: home
 ---
 <script type="application/ld+json">
 {
@@ -18,61 +19,96 @@ image: /projekty/rozpocet/rozpocet-1-prehled.png
   "knowsAbout": ["Product management", "Shopify", "Shopify CLI", "Make (Integromat)", "Pipedrive", "Claude Code", "PWA", "Android TV", "Google BigQuery"]
 }
 </script>
-<div class="wrap">
-  <section class="hero">
-    <p class="kicker">Produkt · Shopify · aplikace s AI</p>
-    <h1>Adam Chuchel</h1>
-    <p class="lead">Ve <a href="{{ '/prace/driveto/' | relative_url }}">Driveto.cz</a> jsem Head of Product a převedl jsem firmu z vlastního řešení na Shopify. Po večerech vymýšlím aplikace, které nám doma a mně u televize chyběly. Nejsem programátor: aplikace navrhuji, testuji a řídím jako produkt, kód podle mě píše <strong>Claude Code</strong>.</p>
-    <div class="actions">
-      <a class="btn" href="#projekty">Projekty</a>
-      <a class="btn ghost" href="mailto:{{ site.email }}?subject={{ 'Spolupráce' | uri_escape }}">Napsat ohledně spolupráce</a>
-      <a class="btn ghost" href="{{ site.linkedin }}" rel="me noopener">LinkedIn ↗</a>
-    </div>
-  </section>
 
-  <section class="section" id="projekty">
-    <h2>Aplikace</h2>
-    <p class="sub">Vznikly pro vlastní potřebu a používáme je každý den. Nejsou v obchodě s aplikacemi, ale pokud o některou stojíte, napište mi a nasdílím vám repozitář.</p>
-    <div class="cards">
+<section class="hero">
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="city">{% include mesto.svg %}</div>
+    <div class="sea"></div>
+  </div>
+  <div class="wrap hero-in">
+    <p class="term" aria-hidden="true"><span class="prompt">adam@leonida ~ %</span><span><span class="typed" data-type='claude "postav mi aplikaci, která mi chybí"'></span><span class="caret"></span></span></p>
+    <h1 class="name"><span>Adam</span><span>Chuchel</span></h1>
+    <p class="lead">Ve <a href="{{ '/prace/driveto/' | relative_url }}">Driveto.cz</a> jsem <strong>Head of Product</strong> a převedl jsem firmu z vlastního řešení na Shopify. Po večerech vymýšlím aplikace, které nám doma a mně u televize chyběly. Programátor nejsem: aplikace navrhuji, testuji a řídím jako produkt, kód podle mě píše <strong>Claude Code</strong>.</p>
+    <div class="hero-actions">
+      <wa-button class="sun-btn" size="l" pill href="#projekty">Ukázat projekty</wa-button>
+      <wa-button class="ghost-btn" size="l" pill href="{{ '/kontakt/' | relative_url }}">Napsat mi</wa-button>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#projekty" aria-label="Posunout na projekty"><i></i></a>
+</section>
+
+<section class="section" id="projekty">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2>Aplikace, které používám každý den</h2>
+      <p>Vznikly pro vlastní potřebu a doladil jsem je do posledního detailu. V obchodě s aplikacemi nejsou, ale když o některou stojíte, napište mi a nasdílím vám repozitář.</p>
+    </div>
+    <div class="bento">
+      {%- assign i = 0 %}
       {%- for p in site.data.projekty %}{% unless p.typ == "prace" %}
-      <a class="card" href="{{ p.url | relative_url }}">
-        <img src="{{ p.obrazek | relative_url }}" alt="{{ p.alt }}" width="1920" height="1080"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async">
-        <div class="card-b">
-          <div class="card-h"><span class="ic sm" style="background:{{ p.barva }}">{% include ikona.html id=p.ikona %}</span><div><h3>{{ p.nazev }}</h3><p class="k">{{ p.kratce }}</p></div></div>
-          <p>{{ p.popis }}</p>
-          <ul class="chips">{% for s in p.stitky %}<li>{{ s }}</li>{% endfor %}</ul>
-          <span class="go">Detail projektu →</span>
+      <a class="tile {% if i == 0 %}big{% else %}side{% endif %}" href="{{ p.url | relative_url }}" data-reveal style="--i: {{ i }}">
+        <div class="tile-in">
+          <div class="tile-media"><img class="lazy" src="{{ p.obrazek | relative_url }}" alt="{{ p.alt }}" width="1920" height="1080"{% if i > 0 %} loading="lazy"{% endif %} decoding="async"></div>
+          <div class="tile-body">
+            <div class="tile-title">{% include znacka.html p=p size="sm" %}<div><h3>{{ p.nazev }}</h3><small>{{ p.kratce }}</small></div></div>
+            <p>{{ p.popis }}</p>
+            <ul class="tags">{% for s in p.stitky %}<li>{{ s }}</li>{% endfor %}</ul>
+          </div>
         </div>
       </a>
+      {%- assign i = i | plus: 1 %}
       {%- endunless %}{% endfor %}
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="prace">
-    <h2>Práce</h2>
-    <p class="sub">Dlouhodobě pracuji v Driveto.cz jako Head of Product.</p>
-    {%- assign d = site.data.projekty | where: "id", "driveto" | first %}
-    <a class="feature" href="{{ d.url | relative_url }}">
-      <img src="{{ d.obrazek | relative_url }}" alt="{{ d.alt }}" width="1920" height="1080" loading="lazy" decoding="async">
-      <div>
-        <span class="ic lg" style="background:{{ d.barva }}">{% include ikona.html id=d.ikona %}</span>
-        <h3>Driveto.cz: z vlastního řešení na Shopify</h3>
-        <p>Operativní leasing aut online. Vedu produkt od katalogu aut a filtrů přes blog a sezónní kampaně až po custom Shopify aplikace pro zákaznický portál, napojené přes Make na Pipedrive.</p>
-        <ul class="chips">{% for s in d.stitky %}<li>{{ s }}</li>{% endfor %}</ul>
-        <p class="go" style="color:var(--accent);font-weight:700;margin-top:14px">Co jsem v Driveto udělal →</p>
-      </div>
-    </a>
-  </section>
-
-  <section class="section" id="jak-pracuji">
-    <h2>Jak pracuji</h2>
-    <p class="sub">Otevřeně: kód sám nepíšu. Jsem produkťák, který umí přesně říct, co má vzniknout, a dotáhnout to do konce.</p>
-    <div class="how">
-      <div><span class="e">🧭</span><h3>Produkt a zadání</h3><p>Vymyslím, co aplikace má umět, pro koho je a jak se má ovládat. Rozepíšu to do malých ověřitelných kroků.</p></div>
-      <div><span class="e">🤖</span><h3>Vývoj s Claude Code</h3><p>Kód podle zadání píše Claude Code, AI asistent pro programování od Anthropicu. Já rozhoduji, kontroluji a vracím k přepracování.</p></div>
-      <div><span class="e">🔍</span><h3>Testování do detailu</h3><p>Všechno sám zkouším na iPhonu, desktopu i televizi a ladím, dokud mi to nesedí. Proto jsou aplikace vyladěné přesně na míru.</p></div>
-      <div><span class="e">🔗</span><h3>Automatizace</h3><p>Propojuji služby přes API, Make a iOS Zkratky. Data tečou sama tam, kde jsou potřeba.</p></div>
+<section class="section" id="jak-pracuji">
+  <div class="wrap how">
+    <div class="how-text" data-reveal>
+      <h2>Kód nepíšu. Vedu ho.</h2>
+      <p>Jsem produkťák. Umím přesně říct, co má vzniknout, pro koho a proč, a pak to dotáhnout do konce. Psaní kódu nechávám na Claude Code, AI asistentovi pro programování od Anthropicu.</p>
+      <p class="muted">Takhle vznikl rodinný Rozpočet, Kick na televizi, web pro meteostanice i custom aplikace pro Shopify v Driveto. A takhle vznikl i tenhle web.</p>
     </div>
-    <p class="note">🤝 <strong>Hledáte spolupráci?</strong> Ať jde o e-shop na Shopify, propojení CRM, automatizaci nebo malou aplikaci na míru, napište mi na <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
-  </section>
-</div>
+    <div class="terminal" data-reveal style="--i: 1">
+      <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>~/nova-aplikace</span></div>
+      <ol class="log">
+        <li style="--i:0"><span><b>zadání</b> <em>co má aplikace umět, pro koho je a jak se ovládá</em></span></li>
+        <li style="--i:1"><span><span class="who">claude</span> <em>navrhne řešení a napíše kód po malých krocích</em></span></li>
+        <li style="--i:2"><span><b>test</b> <em>zkouším na iPhonu, desktopu i televizi</em></span></li>
+        <li style="--i:3"><span><b>zpětná vazba</b> <em>co nesedí, jde zpátky k přepracování</em></span></li>
+        <li style="--i:4"><span><b>nasazení</b> <em>GitHub Actions, Cloudflare, Vercel, Shopify</em></span></li>
+        <li style="--i:5"><span class="ok">✓ používáme každý den</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+{%- assign d = site.data.projekty | where: "id", "driveto" | first %}
+{%- assign dp = site.pages | where: "url", "/prace/driveto/" | first %}
+<section class="section" id="prace">
+  <div class="wrap">
+    <div class="work" data-reveal>
+      <div>
+        <wa-lightbox label="Ukázky z Driveto.cz" loop>
+        <wa-carousel pagination mouse-dragging autoplay autoplay-interval="4500" label="Ukázky z Driveto.cz">
+          {%- for g in dp.galerie %}
+          <wa-carousel-item><wa-lightbox-item src="{{ g.src | relative_url }}" caption="{{ g.titulek }} {{ g.popisek }}" width="1920" height="1080"><img src="{{ g.src | relative_url }}" alt="{{ g.alt }}" width="1920" height="1080" loading="lazy" decoding="async"></wa-lightbox-item></wa-carousel-item>
+          {%- endfor %}
+        </wa-carousel>
+        </wa-lightbox>
+      </div>
+      <div>
+        <div class="p-head"><div><h2 class="work-logo"><img src="{{ d.logo | relative_url }}" alt="Driveto.cz" width="587" height="120"></h2><span class="muted">Head of Product</span></div></div>
+        <p>Auta na operativní leasing online. Vedu produkt od katalogu a filtrů přes blog a sezónní kampaně až po vlastní Shopify aplikace pro zákaznický portál, napojené přes Make na Pipedrive. Firmu jsem převedl z vlastního řešení na Shopify.</p>
+        <div class="stats">
+          <div class="stat"><strong><wa-number-ticker value="240"></wa-number-ticker></strong><span>nabídek aut v katalogu</span></div>
+          <div class="stat"><strong><wa-number-ticker value="390"></wa-number-ticker>+</strong><span>článků na blogu</span></div>
+          <div class="stat"><strong><wa-number-ticker value="24"></wa-number-ticker></strong><span>vánočních nabídek a hra</span></div>
+        </div>
+        <wa-button class="sun-btn" pill href="{{ d.url | relative_url }}">Co jsem v Driveto udělal</wa-button>
+      </div>
+    </div>
+  </div>
+</section>

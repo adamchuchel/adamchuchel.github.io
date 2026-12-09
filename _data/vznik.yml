@@ -1,0 +1,77 @@
+# „Jak vznikal“: zkrácené rekonstrukce konverzací s Claude Code na stránkách projektů.
+# t: ja (moje zadání) | ai (odpověď) | tool (co Claude udělal; d = výsledek) | cas (oddělovač) | ok (závěr)
+
+rozpocet:
+  slozka: ~/projekty/rozpocet
+  zpravy:
+    - { t: ja, text: "chci jednoduchou appku na rodinný rozpočet. ať do ní doma všichni zapisujeme výdaje z mobilu, bez napojení na banku" }
+    - { t: ai, text: "Navrhuju webovou aplikaci (PWA), která se dá přidat na plochu iPhonu. Frontend v Reactu, backend na Cloudflare Workers, přihlášení pro celou rodinu." }
+    - { t: tool, text: "Write(src/App.tsx)", d: "+218 řádků" }
+    - { t: tool, text: "Write(worker/index.ts)", d: "+96 řádků" }
+    - { t: tool, text: "Bash(npm run dev)", d: "✓ běží na localhost:5173" }
+    - { t: cas, text: "o týden později" }
+    - { t: ja, text: "funguje to. bylo by super, kdyby se platba přes Apple Pay zapsala sama" }
+    - { t: ai, text: "Jde to přes Zkratky v iOS: automatizace „Při transakci“ pošle částku a obchodníka na API. Přidám k tomu endpoint chráněný tokenem." }
+    - { t: tool, text: "Edit(worker/routes/transakce.ts)", d: "+46 −3" }
+    - { t: ai, text: "Hotovo. Postup, jak zkratku nastavit, jsem dopsal do README." }
+    - { t: cas, text: "před horami" }
+    - { t: ja, text: "jedeme s kamarády na hory. chci akci, kde se spočítá, kdo komu kolik dluží" }
+    - { t: ai, text: "Přidám Akce: účastníky, společné výdaje a vyrovnání s co nejmenším počtem plateb." }
+    - { t: tool, text: "Write(src/akce/vyrovnani.ts)", d: "+88 řádků" }
+    - { t: tool, text: "Bash(npm test)", d: "✓ 24 testů prošlo" }
+    - { t: ja, text: "na iPhonu je spodní lišta nalepená na indikátor plochy" }
+    - { t: tool, text: "Edit(src/styles.css)", d: "+ padding pro safe-area-inset-bottom" }
+    - { t: ok, text: "Používáme ji doma každý den." }
+
+kyckstream-tv:
+  slozka: ~/projekty/KickTV
+  zpravy:
+    - { t: ja, text: "chci na android tv sledovat kick s chatem přes video, jako to umí S0undTV pro twitch" }
+    - { t: ai, text: "Udělám nativní aplikaci v Kotlinu: video přes ExoPlayer, chat přes WebSocket a ovládání ovladačem od televize." }
+    - { t: tool, text: "Write(app/src/main/…/PlayerActivity.kt)", d: "+312 řádků" }
+    - { t: tool, text: "Bash(./gradlew installDebug)", d: "✓ nainstalováno na Android box" }
+    - { t: cas, text: "druhý večer" }
+    - { t: ja, text: "chat jede, ale emotikony jsou jen text, třeba [emote:37226:KEKW]" }
+    - { t: ai, text: "Kick posílá emotikony jako značky v textu. Převedu je na obrázky a animované přehraju i na slabším boxu." }
+    - { t: tool, text: "Edit(chat/ChatRenderer.kt)", d: "+64 −9" }
+    - { t: ja, text: "přidej nastavení chatu: průhlednost, šířku, pozici a velikost písma" }
+    - { t: tool, text: "Write(settings/ChatSettingsFragment.kt)", d: "+171 řádků" }
+    - { t: cas, text: "o měsíc později" }
+    - { t: ja, text: "záznamy by chtěly chat tak, jak běžel při vysílání" }
+    - { t: ai, text: "Stáhnu historii chatu k záznamu a budu ji posouvat podle pozice přehrávače, i při přetáčení." }
+    - { t: tool, text: "Write(vod/VodChatSync.kt)", d: "+143 řádků" }
+    - { t: ok, text: "Běží každý den na mém Android boxu." }
+
+meteostanice:
+  slozka: ~/projekty/smarthome
+  zpravy:
+    - { t: ja, text: "mám dvě meteostanice na weather underground a chci si data ukládat sám, ať mám celou historii" }
+    - { t: ai, text: "Navrhuju stahovat měření z API Weather Underground každých 5 minut a ukládat je do Google BigQuery. Web postavím v Next.js na Vercelu." }
+    - { t: tool, text: "Write(lib/bigquery.ts)", d: "+58 řádků" }
+    - { t: tool, text: "Write(app/page.tsx)", d: "+240 řádků" }
+    - { t: ja, text: "dostaneš tam i historii od roku 2019?" }
+    - { t: ai, text: "Ano, Weather Underground vrací historii po dnech. Napíšu skript, který projde den po dni a nahraje ji." }
+    - { t: tool, text: "Bash(node scripts/backfill.mjs)", d: "✓ 2019-01-01 … dnes" }
+    - { t: cas, text: "o pár týdnů později" }
+    - { t: ja, text: "potřebuju API pro widget na iPhonu a pro plochu android boxu" }
+    - { t: ai, text: "Přidám GET /api/data s parametry station, fields, limit, from a to. Widgety si vezmou jen to, co potřebují." }
+    - { t: tool, text: "Write(app/api/data/route.ts)", d: "+113 řádků" }
+    - { t: ja, text: "a k tomu radar z ČHMÚ" }
+    - { t: tool, text: "Write(app/radar/page.tsx)", d: "+187 řádků" }
+    - { t: ok, text: "Data přibývají každých 5 minut, i teď." }
+
+driveto:
+  slozka: ~/driveto/shopify
+  zpravy:
+    - { t: ja, text: "potřebujeme v Shopify zákaznický portál, kde klient uvidí svou smlouvu, auto a dokumenty" }
+    - { t: ai, text: "Založím custom aplikaci přes Shopify CLI a přidám rozšíření do zákaznického účtu. Data smlouvy budou v metafieldech zákazníka." }
+    - { t: tool, text: "Bash(shopify app init)", d: "✓ aplikace vytvořena" }
+    - { t: tool, text: "Write(extensions/zakaznicky-portal/src/Smlouva.tsx)", d: "+204 řádků" }
+    - { t: cas, text: "další sprint" }
+    - { t: ja, text: "obchodníci v Pipedrive připravují retenční nabídky. zákazník je má na webu vidět, až když je obchodník odemkne" }
+    - { t: ai, text: "Scénář v Make: změna dealu v Pipedrive zapíše nabídku a příznak do metafieldu zákazníka. Web ukáže jen odemčené nabídky." }
+    - { t: tool, text: "Write(extensions/retencni-nabidky/Nabidky.tsx)", d: "+132 řádků" }
+    - { t: ja, text: "a poptávky z webu ať jdou rovnou do Pipedrive jako lead" }
+    - { t: tool, text: "Write(app/routes/poptavka.tsx)", d: "+97 řádků" }
+    - { t: tool, text: "Bash(shopify app deploy)", d: "✓ nová verze aplikace nasazena" }
+    - { t: ok, text: "Běží v produkci na driveto.cz." }

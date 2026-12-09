@@ -17,8 +17,7 @@ stitky: [2 stanice živě, Historie od 2019, Radar ČHMÚ, REST API pro widgety,
 kategorie: UtilitiesApplication
 os: Web, iOS (PWA), Android (PWA)
 chces: meteostanici
-ukazka: https://smarthome-puce.vercel.app/
-ukazka_text: Otevřít web meteostanice
+zive: true
 klicova_slova: [domácí meteostanice, meteostanice web, Weather Underground API, Google BigQuery počasí, widget počasí iPhone, Android TV widget počasí, radar ČHMÚ, Next.js dashboard počasí, Mníšek pod Brdy počasí, Stříbrná Skalice počasí]
 en: >-
   A web dashboard for two personal weather stations near Prague (Mníšek pod Brdy and Stříbrná Skalice). Readings from

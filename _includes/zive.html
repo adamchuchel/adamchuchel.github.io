@@ -1,0 +1,34 @@
+<section class="live" aria-labelledby="zive-h">
+  <div class="live-head" data-reveal>
+    <h2 id="zive-h">Počasí u nás doma, právě teď</h2>
+    <span class="live-badge"><i aria-hidden="true"></i>živě</span>
+  </div>
+  <div class="live-grid" data-reveal>
+    {%- for s in site.data.stanice %}
+    <div class="station">
+      <iframe src="https://mojemeteo.cz/?mm_widget={{ s.slug }}&amp;v=standard&amp;t=dark&amp;d=3" width="340" height="190" loading="lazy" title="Počasí {{ s.nazev }} – MojeMeteo.cz"></iframe>
+    </div>
+    {%- endfor %}
+  </div>
+
+  <div class="cc ask" data-ask data-reveal>
+    <div class="cc-bar"><i></i><i></i><i></i><span>claude · meteostanice</span><span class="cc-status" aria-live="polite"></span></div>
+    <ol class="cc-log" aria-live="polite"></ol>
+    <div class="ask-cta">
+      <wa-button class="sun-btn" pill data-ask-btn>Zeptat se Clauda na data</wa-button>
+      <span>Ukázka, jak se dá ptát na historii obou stanic. Čísla v odpovědích jsou ilustrační.</span>
+    </div>
+    {%- for sc in site.data.meteo_scenare %}
+    <template data-scenario>
+      {%- for z in sc %}
+      {%- case z.t %}
+      {%- when "ja" %}<li class="m-ja"><span class="pr" aria-hidden="true">&gt;</span> <span class="tx">{{ z.text }}</span></li>
+      {%- when "ai" %}<li class="m-ai"><span class="dot" aria-hidden="true">⏺</span> <span class="tx">{{ z.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+      {%- when "tool" %}<li class="m-tool"><span class="dot" aria-hidden="true">⏺</span> <span class="tx"><b>{{ z.text | split: "(" | first }}</b>({{ z.text | split: "(" | slice: 1, 9 | join: "(" }}</span>{% if z.d %}<span class="res"><span aria-hidden="true">⎿</span> {{ z.d }}</span>{% endif %}</li>
+      {%- when "ok" %}<li class="m-ok"><span class="dot" aria-hidden="true">✓</span> <span class="tx">{{ z.text }}</span></li>
+      {%- endcase %}
+      {%- endfor %}
+    </template>
+    {%- endfor %}
+  </div>
+</section>

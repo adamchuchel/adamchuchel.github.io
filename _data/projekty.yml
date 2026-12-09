@@ -7,8 +7,7 @@
   obrazek: /projekty/rozpocet/rozpocet-1-prehled.png
   alt: Aplikace Rozpočet – přehled rodinného rozpočtu na desktopu a iPhonu
   stitky: [PWA, React 19, Cloudflare Workers, iOS Zkratky]
-  barva: "linear-gradient(160deg,#3b9bff,#0a6cff)"
-  ikona: rozpocet
+  logo: /projekty/rozpocet/ikona.png
 - id: kyckstream-tv
   nazev: KyckStream TV
   url: /projekty/kyckstream-tv/
@@ -17,8 +16,7 @@
   obrazek: /projekty/kyckstream-tv/images/cover.webp
   alt: KyckStream TV – aplikace Kick pro Android TV s overlay chatem
   stitky: [Android TV, Kotlin, ExoPlayer, WebSocket chat]
-  barva: "linear-gradient(160deg,#53fc18,#1f9d00)"
-  ikona: kyck
+  logo: /projekty/kyckstream-tv/ikona.png
 - id: meteostanice
   nazev: Domácí meteostanice
   url: /projekty/meteostanice/
@@ -27,8 +25,8 @@
   obrazek: /projekty/meteostanice/meteostanice-1-prehled.webp
   alt: Domácí meteostanice – živá data ze dvou stanic na desktopu a iPhonu
   stitky: [Next.js, Google BigQuery, Weather Underground, REST API]
-  barva: "linear-gradient(160deg,#4ecca3,#1e7a8c)"
-  ikona: meteo
+  logo: /projekty/meteostanice/ikona.svg
+  logo_pozadi: "linear-gradient(160deg,#2b3a67,#16203d)"
 - id: driveto
   typ: prace
   nazev: Driveto.cz
@@ -38,5 +36,5 @@
   obrazek: /prace/driveto/driveto-1-katalog.webp
   alt: Driveto.cz – katalog aut na operativní leasing s filtry, postavený na Shopify
   stitky: [Shopify, Shopify CLI, Make, Pipedrive]
-  barva: "linear-gradient(160deg,#ff4d3d,#d40f14)"
-  ikona: driveto
+  logo: /assets/logos/driveto-logo-light.png
+  logo_siroke: true

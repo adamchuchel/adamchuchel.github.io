@@ -1,0 +1,39 @@
+# Ukázkové dotazy na data meteostanice. Na stránce se po kliknutí přehraje náhodný z nich.
+# Čísla jsou ilustrační, na webu je to tak i označené.
+# t: ja | tool (d = výsledek) | ai | ok
+
+- - { t: ja, text: "kdy bylo letos u nás nejtepleji?" }
+  - { t: tool, text: "Query(BigQuery: MAX(temperature) za rok 2026)", d: "2 řádky, 0,4 s" }
+  - { t: ai, text: "Nejtepleji bylo **2. července v 15:40**: v Mníšku pod Brdy **34,6 °C**, ve Stříbrné Skalici o hodinu později 35,1 °C. Byl to i nejteplejší den od začátku měření v roce 2019." }
+  - { t: ok, text: "Odpověď z historie obou stanic." }
+
+- - { t: ja, text: "kolik napršelo za poslední týden?" }
+  - { t: tool, text: "Query(BigQuery: SUM denních srážek, 7 dní)", d: "14 řádků" }
+  - { t: ai, text: "V Mníšku pod Brdy napršelo **18,4 mm**, ve Stříbrné Skalici **12,9 mm**. Nejvíc ve čtvrtek večer, kdy za hodinu spadlo 6,2 mm." }
+  - { t: ok, text: "Odpověď z denních součtů srážek." }
+
+- - { t: ja, text: "má dnes smysl zalévat zahradu?" }
+  - { t: tool, text: "Query(BigQuery: srážky a vlhkost za 3 dny)", d: "864 měření" }
+  - { t: tool, text: "Fetch(Open-Meteo: předpověď srážek na 24 h)", d: "pravděpodobnost deště 70 %" }
+  - { t: ai, text: "Spíš ne. Za poslední tři dny napršelo **9 mm**, vlhkost je přes 85 % a na večer je **70% šance na déšť**. Zalévání bych nechal na zítra." }
+  - { t: ok, text: "Odpověď z měření a předpovědi." }
+
+- - { t: ja, text: "porovnej letošní listopad s dlouhodobým průměrem" }
+  - { t: tool, text: "Query(BigQuery: průměr listopadu 2019–2025)", d: "7 řádků" }
+  - { t: ai, text: "Listopad byl o **1,8 °C teplejší** než průměr od roku 2019 (5,9 °C proti 4,1 °C) a o čtvrtinu sušší. Mrzlo jen 6 nocí, průměrně jich bývá 11." }
+  - { t: ok, text: "Odpověď z měsíčního srovnání." }
+
+- - { t: ja, text: "kolik měření už v databázi je?" }
+  - { t: tool, text: "Query(BigQuery: COUNT(*) podle stanice)", d: "2 řádky, 0,2 s" }
+  - { t: ai, text: "Celkem **1 642 318 měření**: 868 tisíc z Mníšku pod Brdy a 774 tisíc ze Stříbrné Skalice. Každých 5 minut přibudou dvě další." }
+  - { t: ok, text: "Odpověď z tabulky měření." }
+
+- - { t: ja, text: "kde je teď větrněji, u nás nebo ve Skalici?" }
+  - { t: tool, text: "Query(BigQuery: poslední měření obou stanic)", d: "2 řádky" }
+  - { t: ai, text: "Ve Stříbrné Skalici: vítr **14 km/h** s nárazy až **31 km/h**. V Mníšku pod Brdy je klidněji, 6 km/h. Skalice leží výš a víc otevřeně." }
+  - { t: ok, text: "Odpověď z posledních měření." }
+
+- - { t: ja, text: "kdy byla nejstudenější noc za poslední rok?" }
+  - { t: tool, text: "Query(BigQuery: MIN(temperature) za 365 dní)", d: "2 řádky" }
+  - { t: ai, text: "**14. ledna v 6:20** bylo v Mníšku pod Brdy **−14,2 °C**. Ve Stříbrné Skalici ve stejnou chvíli −12,8 °C." }
+  - { t: ok, text: "Odpověď z historie obou stanic." }
