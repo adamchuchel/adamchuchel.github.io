@@ -2,13 +2,13 @@
 layout: projekt
 projekt: android-tv-launcher
 permalink: /projekty/android-tv-launcher/
-title: Skalice Home – vlastní launcher pro Android TV box bez reklam
+title: Custom TV Box – vlastní launcher pro Android TV box bez reklam
 description: >-
   Vlastní domovská obrazovka pro Xiaomi TV box místo Google TV: hodiny, počasí z domácích meteostanic, oblíbené aplikace,
   nová videa z YouTube kanálů a animovaný spořič se psem a kocourem. Rychlá, bez reklam a doporučení od Googlu.
 image: /projekty/android-tv-launcher/og.jpg
 kicker: Android TV · launcher
-h1: "Skalice Home: vlastní launcher pro Android TV bez reklam"
+h1: "Custom TV Box: vlastní launcher pro Android TV bez reklam"
 lead: >-
   Google TV na Xiaomi boxu bylo pomalé a plné reklam a doporučení, o která jsem nestál. Tak jsem to s Claude Code vzal
   do svých rukou a postavil vlastní domovskou obrazovku: hodiny, počasí z našich meteostanic, oblíbené aplikace,
@@ -19,12 +19,12 @@ os: Android TV
 chces: launcher
 klicova_slova: [vlastní launcher Android TV, Android TV launcher bez reklam, Xiaomi TV box launcher, nahradit Google TV, Google TV bez reklam, Android TV spořič obrazovky, Mi Box launcher, WebView launcher]
 en: >-
-  Skalice Home is a custom home screen for a Xiaomi Android TV box that replaces the slow, ad-heavy Google TV launcher. It shows
+  Custom TV Box is a custom home screen for a Xiaomi Android TV box that replaces the slow, ad-heavy Google TV launcher. It shows
   a large clock with name days and sunrise times, weather from my own two weather stations with alerts, a dock of favourite apps,
   the newest videos from chosen YouTube channels via public RSS, and recently used apps. The screensaver plays animated stories of a dog
   and a cat in our garden, both hand-written chapters and randomly composed new ones. Built with Claude Code as a Java WebView app.
 galerie:
-  - { src: /projekty/android-tv-launcher/launcher-1-domu.webp, alt: "Domovská obrazovka Skalice Home: hodiny, svátek, počasí ze dvou meteostanic, upozornění a oblíbené aplikace", titulek: "Domovská obrazovka.", popisek: "Hodiny, svátek, východ a západ slunce, počasí z obou meteostanic s upozorněními a dlaždice oblíbených aplikací." }
+  - { src: /projekty/android-tv-launcher/launcher-1-domu.webp, alt: "Domovská obrazovka Custom TV Box: hodiny, svátek, počasí ze dvou meteostanic, upozornění a oblíbené aplikace", titulek: "Domovská obrazovka.", popisek: "Hodiny, svátek, východ a západ slunce, počasí z obou meteostanic s upozorněními a dlaždice oblíbených aplikací." }
   - { src: /projekty/android-tv-launcher/launcher-2-radky.webp, alt: "Řádky s videi a rozkoukanými seriály v launcheru pro Android TV", titulek: "Řádky s obsahem.", popisek: "Nová videa z vybraných YouTube kanálů a naposledy spuštěné aplikace. V náhledu jsou ukázková data, na boxu skutečná videa." }
   - { src: /projekty/android-tv-launcher/launcher-3-nastaveni.webp, alt: "Nastavení launcheru na televizi: motivy podle slunce, dlaždice a animace pozadí", titulek: "Nastavení na televizi.", popisek: "Motivy podle skutečného slunce, polární záře v pozadí, vzhled dlaždic, aplikace a spořič, vše ovladačem." }
   - { src: /projekty/android-tv-launcher/launcher-4-sporic.webp, alt: "Spořič obrazovky na Android TV: animovaný pes a kocour na zahradě, hodiny a počasí", titulek: "Spořič se psem a kocourem.", popisek: "Na zahradě ve Stříbrné Skalici běží příběhy na pokračování. Nahoře hodiny a počasí." }
@@ -35,7 +35,7 @@ galerie:
 
 Xiaomi TV box s Google TV se po každém zapnutí chvíli probouzel a domovská obrazovka byla hlavně reklama: doporučené filmy ze služeb, které nemám, bannery a řádky, které nejdou vypnout. Na televizi přitom pouštíme pořád těch pár stejných aplikací.
 
-Chtěl jsem obrazovku, která naskočí okamžitě, ukáže to, co nás doma zajímá, a nic dalšího. Tak vznikl **Skalice Home**.
+Chtěl jsem obrazovku, která naskočí okamžitě, ukáže to, co nás doma zajímá, a nic dalšího. Tak vznikl **Custom TV Box**.
 
 ## Co umí
 
@@ -53,7 +53,7 @@ Chtěl jsem obrazovku, která naskočí okamžitě, ukáže to, co nás doma zaj
 1. **Domovská obrazovka je webová stránka.** Celé rozhraní je jeden HTML soubor s animacemi v Canvasu. Dá se ladit v prohlížeči na počítači a pak se přibalí do aplikace i s písmy.
 2. **Android aplikace v Javě** ho zobrazí ve WebView a přes malý most zpřístupní to, co web sám neumí: seznam a spouštění aplikací, naposledy použité aplikace, stahování RSS z YouTube a nastavení doby spořiče.
 3. **Spořič** je samostatná služba Androidu (DreamService), takže se spouští i ve chvíli, kdy box usne nad jinou aplikací.
-4. **Úklid boxu**: přes `adb` jsem vypnul Google TV launcher a odebral předinstalované aplikace Apple TV, Amazon a Mi TV. Skalice Home je nastavený jako výchozí domovská obrazovka. Návrat ke Google TV jsou tři příkazy.
+4. **Úklid boxu**: přes `adb` jsem vypnul Google TV launcher a odebral předinstalované aplikace Apple TV, Amazon a Mi TV. Custom TV Box je nastavený jako výchozí domovská obrazovka. Návrat ke Google TV jsou tři příkazy.
 
 ## Technologie
 

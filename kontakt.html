@@ -61,14 +61,14 @@ body_class: kontakt
     <a class="k-tile k-link" href="{{ '/#projekty' | relative_url }}" data-reveal style="--i: 4">
       <wa-icon name="grip" label="Projekty"></wa-icon>
       <span class="big">Projekty</span>
-      <p>Rozpočet, KyckStream TV, Skalice Home, meteostanice a Driveto.</p>
+      <p>Rozpočet, KyckStream TV, Custom TV Box, meteostanice a Driveto.</p>
     </a>
 
     <div class="k-tile k-topics" data-reveal style="--i: 5">
       <h2>S čím vám můžu pomoct</h2>
       <p>Klikněte na téma a otevře se e-mail s vyplněným předmětem.</p>
       <div class="chips">
-        {%- assign temata = "Migrace e-shopu na Shopify|Custom Shopify aplikace|Propojení Pipedrive a Shopify přes Make|Vedení produktu|Repozitář aplikace Rozpočet|Repozitář KyckStream TV|Repozitář Skalice Home|Repozitář meteostanice|Něco jiného" | split: "|" %}
+        {%- assign temata = "Migrace e-shopu na Shopify|Custom Shopify aplikace|Propojení Pipedrive a Shopify přes Make|Vedení produktu|Repozitář aplikace Rozpočet|Repozitář KyckStream TV|Repozitář Custom TV Box|Repozitář meteostanice|Něco jiného" | split: "|" %}
         {%- for t in temata %}
         <a class="chip" href="mailto:{{ site.email }}?subject={{ t | uri_escape }}">{{ t }}</a>
         {%- endfor %}

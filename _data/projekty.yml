@@ -28,12 +28,12 @@
   logo: /projekty/meteostanice/ikona.svg
   logo_pozadi: "linear-gradient(160deg,#2b3a67,#16203d)"
 - id: android-tv-launcher
-  nazev: Skalice Home
+  nazev: Custom TV Box
   url: /projekty/android-tv-launcher/
   popis: Vlastní domovská obrazovka pro Xiaomi TV box místo pomalého Google TV s reklamami. Hodiny, počasí z našich meteostanic, oblíbené aplikace, nová videa z YouTube a spořič s animovaným psem a kocourem.
   kratce: Vlastní launcher pro Android TV box
   obrazek: /projekty/android-tv-launcher/launcher-1-domu.webp
-  alt: Skalice Home – vlastní launcher pro Android TV s hodinami, počasím a oblíbenými aplikacemi
+  alt: Custom TV Box – vlastní launcher pro Android TV s hodinami, počasím a oblíbenými aplikacemi
   stitky: [Android TV, Java WebView, Canvas animace, Bez reklam]
   logo: /projekty/android-tv-launcher/ikona.svg
 - id: driveto
