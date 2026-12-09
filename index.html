@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adam Chuchel – aplikace</title>
+  <meta name="description" content="Aplikace, které jsem postavil: Rozpočet – rodinný rozpočet a sdílené akce.">
+  <meta property="og:title" content="Adam Chuchel – aplikace">
+  <meta property="og:image" content="projekty/rozpocet/rozpocet-1-prehled.png">
+  <style>
+    :root {
+      --bg: #f4f6fb; --card: #ffffff; --text: #0b1220; --muted: #5b6474; --line: #0b122014;
+      --accent: #0a6cff; --chip: #eef3ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0a0d14; --card: #141924; --text: #f2f5fa; --muted: #9aa3b2; --line: #ffffff17; --accent: #5aa9ff; --chip: #1b2333; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 72px 0 40px; }
+    header h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+    header p { color: var(--muted); font-size: 20px; max-width: 640px; margin: 16px 0 0; }
+    .project { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: clamp(20px, 4vw, 44px); margin: 24px 0 64px; box-shadow: 0 20px 60px #0b122012; }
+    .head { display: flex; align-items: center; gap: 16px; }
+    .logo { width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(160deg, #3b9bff, #0a6cff); display: grid; place-items: center; flex: none; }
+    .logo span { display: inline-flex; align-items: flex-end; gap: 4px; }
+    .logo i { display: block; width: 7px; border-radius: 3px; background: #fff; }
+    .head h2 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+    .head small { display: block; color: var(--muted); font-size: 15px; }
+    .lead { font-size: 19px; margin: 22px 0 8px; max-width: 760px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; padding: 0; list-style: none; }
+    .chips li { background: var(--chip); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+    figure { margin: 0 0 28px; }
+    figure img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin-top: 12px; }
+    .grid h3 { margin: 0 0 6px; font-size: 18px; }
+    .grid ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .grid li { margin: 4px 0; }
+    .now { margin-top: 28px; padding: 16px 20px; border-radius: 16px; background: var(--chip); font-size: 16px; }
+    a { color: var(--accent); }
+    footer { color: var(--muted); font-size: 14px; padding: 0 0 48px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Adam Chuchel</h1>
+      <p>Stavím aplikace, které řeší skutečné problémy doma i v práci. Tady jsou některé z nich.</p>
+    </header>
+
+    <article class="project" id="rozpocet">
+      <div class="head">
+        <div class="logo"><span><i style="height:15px"></i><i style="height:25px"></i><i style="height:19px"></i></span></div>
+        <div>
+          <h2>Rozpočet</h2>
+          <small>Rodinný rozpočet a sdílené akce · inspirováno Settle Up a Spendee</small>
+        </div>
+      </div>
+
+      <p class="lead">Výdaje a příjmy domácnosti na jednom místě. Kdo kolik zaplatil, kdo komu dluží, plán po kategoriích a akce, do kterých jde pozvat i lidi mimo domácnost. Platby z Apple Pay se zapisují samy přes iOS Zkratky.</p>
+
+      <ul class="chips">
+        <li>PWA pro iPhone i desktop</li><li>Cloudflare Workers + D1</li><li>React 19 + shadcn/ui</li><li>Push notifikace</li><li>API pro iOS Zkratky</li><li>Kurzy ČNB</li>
+      </ul>
+
+      <figure><img src="projekty/rozpocet/rozpocet-1-prehled.png" alt="Přehled rozpočtu na desktopu a iPhonu" width="2400" height="1350"></figure>
+      <figure><img src="projekty/rozpocet/rozpocet-2-akce.png" alt="Akce s hosty a vyrovnání" width="2400" height="1350" loading="lazy"></figure>
+      <figure><img src="projekty/rozpocet/rozpocet-3-automatizace.png" alt="Automatické zapisování plateb a notifikace" width="2400" height="1350" loading="lazy"></figure>
+
+      <div class="grid">
+        <div>
+          <h3>Co umí</h3>
+          <ul>
+            <li>Přehled po měsících i letech, plán kategorií</li>
+            <li>Rozdělení výdajů rovným dílem, procenty i částkou</li>
+            <li>Vyrovnání: kdo komu kolik dluží</li>
+            <li>Akce (dovolené, výlety) i s hosty mimo domácnost</li>
+            <li>Cizí měny s denním kurzem ČNB</li>
+            <li>Plánované platby a automatické kategorie</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Automatizace</h3>
+          <ul>
+            <li>Apple Pay → iOS Zkratky → REST API: platba kartou se zapíše sama</li>
+            <li>Web Push notifikace bez knihovny (RFC 8291 + VAPID)</li>
+            <li>Notifikace si každý nastaví sám: výdaj partnera, výdaj v akci, přečerpaný plán, souhrn…</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Technologie</h3>
+          <ul>
+            <li>React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui</li>
+            <li>vaul, motion, lucide, sonner, Recharts, TanStack Query, React Router 7</li>
+            <li>Cloudflare Workers + Hono, D1 (SQLite), cron</li>
+            <li>Nasazení přes GitHub Actions</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="now">🔧 <strong>Teď ladím:</strong> automatizace a API pro Zkratky z iPhonu a notifikace.</p>
+      <p><a href="projekty/rozpocet/">Podrobný popis a všechny obrazovky →</a></p>
+    </article>
+
+    <footer>© 2026 Adam Chuchel · Snímky jsou z ukázkové instance s vymyšlenými daty.</footer>
+  </div>
+</body>
+</html>
