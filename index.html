@@ -2,7 +2,7 @@
 layout: default
 description: >-
   Adam Chuchel – Head of Product v Driveto.cz (migrace na Shopify, custom Shopify aplikace, Make a Pipedrive).
-  S Claude Code navrhuji a stavím vlastní aplikace: rodinný rozpočet, Kick na Android TV a domácí meteostanici.
+  S Claude Code navrhuji a stavím vlastní aplikace: rodinný rozpočet, Kick na Android TV, launcher pro TV box a domácí meteostanici.
 image: /projekty/rozpocet/rozpocet-1-prehled.png
 body_class: home
 ---
@@ -48,7 +48,7 @@ body_class: home
     <div class="bento">
       {%- assign i = 0 %}
       {%- for p in site.data.projekty %}{% unless p.typ == "prace" %}
-      <a class="tile {% if i == 0 %}big{% else %}side{% endif %}" href="{{ p.url | relative_url }}" data-reveal style="--i: {{ i }}">
+      <a class="tile {% if i == 0 %}big{% elsif i < 3 %}side{% else %}wide{% endif %}" href="{{ p.url | relative_url }}" data-reveal style="--i: {{ i }}">
         <div class="tile-in">
           <div class="tile-media"><img class="lazy" src="{{ p.obrazek | relative_url }}" alt="{{ p.alt }}" width="1920" height="1080"{% if i > 0 %} loading="lazy"{% endif %} decoding="async"></div>
           <div class="tile-body">
@@ -69,7 +69,7 @@ body_class: home
     <div class="how-text" data-reveal>
       <h2>Kód nepíšu. Vedu ho.</h2>
       <p>Jsem produkťák. Umím přesně říct, co má vzniknout, pro koho a proč, a pak to dotáhnout do konce. Psaní kódu nechávám na Claude Code, AI asistentovi pro programování od Anthropicu.</p>
-      <p class="muted">Takhle vznikl rodinný Rozpočet, Kick na televizi, web pro meteostanice i custom aplikace pro Shopify v Driveto. A takhle vznikl i tenhle web.</p>
+      <p class="muted">Takhle vznikl rodinný Rozpočet, Kick na televizi, vlastní launcher pro TV box, web pro meteostanice i custom aplikace pro Shopify v Driveto. A takhle vznikl i tenhle web.</p>
     </div>
     <div class="terminal" data-reveal style="--i: 1">
       <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>~/nova-aplikace</span></div>

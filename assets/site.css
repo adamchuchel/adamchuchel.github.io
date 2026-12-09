@@ -174,7 +174,12 @@ wa-button::part(label) { font-family: var(--mono); font-size: .92em; letter-spac
 .tile { position: relative; display: block; color: inherit; text-decoration: none; border-radius: 26px; --mx: 50%; --my: 0%; }
 .tile.big { grid-column: span 4; grid-row: span 2; }
 .tile.side { grid-column: span 2; }
-@media (max-width: 960px) { .tile.big, .tile.side { grid-column: span 6; grid-row: auto; } }
+.tile.wide { grid-column: span 6; }
+.tile.wide .tile-in { flex-direction: row; }
+.tile.wide .tile-media { flex: 0 0 58%; aspect-ratio: 16 / 9; }
+.tile.wide .tile-body { justify-content: center; padding: 26px 30px; }
+@media (max-width: 960px) { .tile.wide .tile-in { flex-direction: column; } .tile.wide .tile-media { flex: none; } }
+@media (max-width: 960px) { .tile.big, .tile.side, .tile.wide { grid-column: span 6; grid-row: auto; } }
 .tile wa-card { --spacing: 22px; height: 100%; border-radius: 26px; }
 .tile wa-card::part(base), .tile wa-card { background: transparent; }
 .tile-in { height: 100%; border-radius: 26px; overflow: hidden; background: linear-gradient(160deg, #2a1648, #1a0c30); border: 1px solid var(--line); transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .3s; box-shadow: 0 20px 60px #0007; display: flex; flex-direction: column; position: relative; }

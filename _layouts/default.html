@@ -12,10 +12,10 @@
   <link rel="preload" href="{{ '/assets/fonts/onest-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://ka-f.webawesome.com" crossorigin>
   <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@{{ site.webawesome }}/styles/themes/default.css">
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script type="module" src="https://ka-f.webawesome.com/webawesome@{{ site.webawesome }}/webawesome.loader.js"></script>
   <script type="module" src="https://ka-f.webawesome.com/webawesome@{{ site.webawesome }}/translations/cs.js"></script>
-  <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {%- if site.goatcounter and jekyll.environment == "production" %}
   <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   {%- endif %}

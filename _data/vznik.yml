@@ -60,6 +60,27 @@ meteostanice:
     - { t: tool, text: "Write(app/radar/page.tsx)", d: "+187 řádků" }
     - { t: ok, text: "Data přibývají každých 5 minut, i teď." }
 
+android-tv-launcher:
+  slozka: ~/skalice-tvbox
+  zpravy:
+    - { t: ja, text: "google tv na xiaomi boxu je pomalé a plné reklam. chci vlastní domovskou obrazovku: hodiny, počasí z našich stanic a pár oblíbených aplikací" }
+    - { t: ai, text: "Navrhuju udělat rozhraní jako jednu HTML stránku, kterou zobrazí malá Android aplikace ve WebView. Spouštění aplikací zařídí most do Javy. Ladit to půjde v prohlížeči." }
+    - { t: tool, text: "Write(skalice-home.html)", d: "+640 řádků" }
+    - { t: tool, text: "Write(android/…/MainActivity.java)", d: "+110 řádků" }
+    - { t: tool, text: "Bash(adb install -r app-release.apk)", d: "✓ nainstalováno na TV box" }
+    - { t: ja, text: "a vypni google tv launcher, ať se ten náš spouští sám" }
+    - { t: tool, text: "Bash(adb shell cmd package set-home-activity cz.skalice.home/.MainActivity)", d: "✓ výchozí domovská obrazovka" }
+    - { t: cas, text: "o týden později" }
+    - { t: ja, text: "chci řádek s novými videi z pár youtube kanálů, ale bez přihlášení a doporučení" }
+    - { t: ai, text: "YouTube má pro každý kanál veřejné RSS. Stáhnu ho přes most v Javě a ukážu náhledy nejnovějších videí." }
+    - { t: tool, text: "Edit(android/…/Bridge.java)", d: "+48 −2" }
+    - { t: cas, text: "na podzim" }
+    - { t: ja, text: "spořič by mohl být animovaný: náš pes a kocour na zahradě, a ať zažívají příběhy" }
+    - { t: ai, text: "Nakreslím je v Canvasu, přidám kapitoly na pokračování a generátor, který skládá nové příběhy z krátkých scén. Den a noc podle skutečného slunce." }
+    - { t: tool, text: "Edit(skalice-home.html)", d: "+1 380 řádků" }
+    - { t: tool, text: "Write(android/…/SaverDream.java)", d: "+28 řádků" }
+    - { t: ok, text: "Běží doma na televizi každý den." }
+
 driveto:
   slozka: ~/driveto/shopify
   zpravy:
